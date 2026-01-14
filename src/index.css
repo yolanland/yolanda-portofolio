@@ -1,0 +1,358 @@
+@import '@fontsource/press-start-2p';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Pixel Portfolio Design System - Cheerful & Retro */
+
+@layer base {
+  :root {
+    /* Core Colors - Warm Cream & Pixel Theme */
+    --background: 40 30% 96%;
+    --foreground: 25 30% 20%;
+
+    --card: 40 35% 98%;
+    --card-foreground: 25 30% 20%;
+
+    --popover: 40 35% 98%;
+    --popover-foreground: 25 30% 20%;
+
+    /* Primary - Warm Coral/Peach */
+    --primary: 12 80% 65%;
+    --primary-foreground: 40 30% 98%;
+
+    /* Secondary - Soft Mint */
+    --secondary: 160 45% 75%;
+    --secondary-foreground: 160 50% 25%;
+
+    /* Muted - Warm Beige */
+    --muted: 35 25% 90%;
+    --muted-foreground: 25 20% 45%;
+
+    /* Accent - Sunny Yellow */
+    --accent: 45 90% 70%;
+    --accent-foreground: 45 80% 20%;
+
+    /* Pixel Blue */
+    --pixel-blue: 200 70% 60%;
+    --pixel-blue-foreground: 200 80% 98%;
+
+    /* Pixel Purple */
+    --pixel-purple: 270 50% 70%;
+    --pixel-purple-foreground: 270 60% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 30% 85%;
+    --input: 35 30% 85%;
+    --ring: 12 80% 65%;
+
+    --radius: 0.25rem;
+
+    /* Pixel-style shadows */
+    --shadow-pixel: 4px 4px 0px hsl(25 30% 20% / 0.15);
+    --shadow-pixel-lg: 6px 6px 0px hsl(25 30% 20% / 0.15);
+    --shadow-pixel-hover: 2px 2px 0px hsl(25 30% 20% / 0.15);
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(40 30% 96%) 0%, hsl(35 35% 92%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(40 35% 98%) 0%, hsl(35 30% 95%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(12 80% 65%) 0%, hsl(45 90% 70%) 100%);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark Mode - Modern, calm, playful night theme */
+    --background: 240 15% 13%;
+    --foreground: 40 25% 92%;
+
+    --card: 240 12% 17%;
+    --card-foreground: 40 25% 92%;
+
+    --popover: 240 12% 17%;
+    --popover-foreground: 40 25% 92%;
+
+    /* Primary - Warm coral glow */
+    --primary: 15 85% 65%;
+    --primary-foreground: 240 15% 10%;
+
+    /* Secondary - Playful teal */
+    --secondary: 170 45% 40%;
+    --secondary-foreground: 170 50% 95%;
+
+    /* Muted - Soft night gray */
+    --muted: 240 10% 22%;
+    --muted-foreground: 40 15% 65%;
+
+    /* Accent - Warm golden */
+    --accent: 45 85% 60%;
+    --accent-foreground: 45 90% 10%;
+
+    /* Pixel Blue - Dreamy blue */
+    --pixel-blue: 210 70% 55%;
+    --pixel-blue-foreground: 210 75% 95%;
+
+    /* Pixel Purple - Soft lavender */
+    --pixel-purple: 280 50% 60%;
+    --pixel-purple-foreground: 280 55% 95%;
+
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 10% 25%;
+    --input: 240 10% 25%;
+    --ring: 15 85% 65%;
+
+    /* Softer pixel shadows for dark mode */
+    --shadow-pixel: 4px 4px 0px hsl(0 0% 0% / 0.4);
+    --shadow-pixel-lg: 6px 6px 0px hsl(0 0% 0% / 0.4);
+    --shadow-pixel-hover: 2px 2px 0px hsl(0 0% 0% / 0.4);
+
+    /* Dark mode gradients - subtle warmth */
+    --gradient-hero: linear-gradient(135deg, hsl(240 15% 13%) 0%, hsl(240 12% 17%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(240 12% 17%) 0%, hsl(240 10% 15%) 100%);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, .font-pixel {
+    font-family: 'Press Start 2P', cursive;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Pixel Border Style */
+  .pixel-border {
+    @apply border-2 border-foreground/20;
+    box-shadow: var(--shadow-pixel);
+  }
+
+  .pixel-border-lg {
+    @apply border-2 border-foreground/20;
+    box-shadow: var(--shadow-pixel-lg);
+  }
+
+  /* Pixel Button Base */
+  .pixel-btn {
+    @apply relative inline-flex items-center justify-center px-6 py-3 font-pixel text-xs uppercase tracking-wider transition-all duration-150;
+    box-shadow: var(--shadow-pixel);
+  }
+
+  .pixel-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-pixel-hover);
+  }
+
+  .pixel-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+  }
+
+  /* Pixel Card */
+  .pixel-card {
+    @apply bg-card rounded-sm p-6;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-pixel);
+    border: 2px solid hsl(var(--border));
+  }
+
+  .pixel-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-pixel-lg);
+  }
+
+  /* Section styling */
+  .section-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24;
+  }
+
+  .section-title {
+    @apply font-pixel text-lg md:text-xl text-foreground mb-8 flex items-center gap-3;
+  }
+
+  .section-title::before {
+    content: '>';
+    @apply text-primary animate-pulse;
+  }
+
+  /* Skill badge */
+  .skill-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-muted text-muted-foreground text-sm font-medium rounded-sm;
+    box-shadow: var(--shadow-pixel);
+    transition: all 0.15s ease;
+  }
+
+  .skill-badge:hover {
+    @apply bg-primary text-primary-foreground;
+    transform: translate(-2px, -2px);
+  }
+
+  /* Project card */
+  .project-card {
+    @apply bg-card rounded-sm overflow-hidden;
+    box-shadow: var(--shadow-pixel);
+    border: 2px solid hsl(var(--border));
+    transition: all 0.2s ease;
+  }
+
+  .project-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-pixel-lg);
+  }
+
+  /* Nav link pixel style */
+  .nav-link-pixel {
+    @apply relative px-3 py-2 text-sm font-medium text-muted-foreground transition-colors;
+  }
+
+  .nav-link-pixel:hover {
+    @apply text-foreground;
+  }
+
+  .nav-link-pixel::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+  }
+
+  .nav-link-pixel:hover::after {
+    @apply w-full;
+  }
+
+  /* Pixel decorations */
+  .pixel-dot {
+    @apply w-2 h-2 bg-primary;
+  }
+
+  .pixel-line {
+    @apply h-0.5 bg-gradient-to-r from-primary via-accent to-secondary;
+  }
+
+  /* Language switcher button */
+  .lang-btn {
+    @apply px-3 py-1.5 text-xs font-medium rounded-sm transition-all duration-150;
+    box-shadow: 2px 2px 0px hsl(var(--foreground) / 0.1);
+  }
+
+  .lang-btn:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px hsl(var(--foreground) / 0.1);
+  }
+
+  .lang-btn.active {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  /* Pin input game */
+  .pin-input {
+    @apply w-12 h-14 text-center font-pixel text-lg bg-muted border-2 border-foreground/20 rounded-sm focus:outline-none focus:border-primary;
+    box-shadow: var(--shadow-pixel);
+  }
+
+  /* Floating pixels decoration */
+  @keyframes float-pixel {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+  }
+
+  .floating-pixel {
+    animation: float-pixel 3s ease-in-out infinite;
+  }
+
+  /* Blink animation */
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .blink {
+    animation: blink 1s step-end infinite;
+  }
+
+  /* Typewriter cursor */
+  .cursor::after {
+    content: '_';
+    @apply text-primary;
+    animation: blink 1s step-end infinite;
+  }
+
+  /* Scanline effect */
+  .scanline::before {
+    content: '';
+    @apply absolute inset-0 pointer-events-none;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(var(--foreground) / 0.02) 2px,
+      hsl(var(--foreground) / 0.02) 4px
+    );
+  }
+}
+
+@layer utilities {
+  /* Text gradient utility */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
+  }
+
+  /* Background gradient utilities */
+  .bg-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-card {
+    background: var(--gradient-card);
+  }
+
+  /* Pixel shadow utilities */
+  .shadow-pixel {
+    box-shadow: var(--shadow-pixel);
+  }
+
+  .shadow-pixel-lg {
+    box-shadow: var(--shadow-pixel-lg);
+  }
+
+  /* Image pixelated rendering */
+  .pixelated {
+    image-rendering: pixelated;
+  }
+}
